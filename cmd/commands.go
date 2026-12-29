@@ -11,18 +11,23 @@ import (
 
 var GlobalFlags []cli.Flag
 
+var dateFlag = cli.StringFlag{
+	Name:  "date",
+	Usage: "look up a specific date (YYYY-MM-DD) instead of today",
+}
+
 var Commands = []cli.Command{
 	{
 		Name:   "random",
 		Usage:  "",
 		Action: commands.CmdRandom,
-		Flags:  []cli.Flag{},
+		Flags:  []cli.Flag{dateFlag},
 	},
 	{
 		Name:   "list",
 		Usage:  "",
 		Action: commands.CmdList,
-		Flags:  []cli.Flag{},
+		Flags:  []cli.Flag{dateFlag},
 	},
 }
 
